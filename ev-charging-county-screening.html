@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EV Charging Expansion in California: County Screening</title>
+<style>
+  :root { --ink:#1d2330; --muted:#5b6474; --line:#e3e7ee; --accent:#1f6feb; --bg:#ffffff; --soft:#f5f7fb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 20px 64px; }
+  nav a { color: var(--accent); text-decoration: none; font-size: 15px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 16px 0 8px; }
+  h2 { font-size: 1.3rem; margin: 40px 0 12px; border-top: 1px solid var(--line); padding-top: 24px; }
+  p, li { font-size: 1rem; }
+  .meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 8px; }
+  .lede { font-size: 1.1rem; color: var(--ink); }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 8px; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--soft); font-weight: 600; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .table-wrap { overflow-x: auto; }
+  .note { color: var(--muted); font-size: 0.9rem; }
+  .callout { background: var(--soft); border-left: 4px solid var(--accent); padding: 12px 16px; margin: 16px 0; border-radius: 4px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 16px 0; }
+  .stat { background: var(--soft); border-radius: 6px; padding: 14px; }
+  .stat b { display: block; font-size: 1.5rem; }
+  .stat span { color: var(--muted); font-size: 0.9rem; }
+  code { background: var(--soft); padding: 1px 5px; border-radius: 3px; font-size: 0.92em; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); padding-top: 16px; }
+  @media (max-width: 480px) { h1 { font-size: 1.6rem; } }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="index.html">&larr; Portfolio</a></nav>
+
+  <h1>EV Charging Expansion in California: Where to Investigate First</h1>
+  <p class="meta">Database project &middot; BADM 554 Enterprise Database Management &middot; Team of four (DataBridge, Team 07)</p>
+
+  <p class="lede">A county-level screening model that ranks all 58 California counties by how much they need public EV charging. It combines public data on vehicle registrations, charging stations, traffic, and housing in one shared database.</p>
+
+  <div class="stats">
+    <div class="stat"><b>58</b><span>California counties ranked</span></div>
+    <div class="stat"><b>4</b><span>Public data sources joined by county FIPS</span></div>
+    <div class="stat"><b>0</b><span>Missing, duplicate or mismatched county keys after validation</span></div>
+  </div>
+
+  <h2>The question</h2>
+  <p>If a charging operator can only investigate a few counties first, which ones should they choose? Our answer is a ranking of all 58 counties, with the top three (Contra Costa, Alameda and Orange) as the first candidates to examine.</p>
+
+  <h2>What we built</h2>
+  <p>We designed a shared warehouse with one row per county, so every indicator for a county can be read from the same place.</p>
+  <table>
+    <thead><tr><th>Source</th><th>Original grain</th><th>How we prepared it</th></tr></thead>
+    <tbody>
+      <tr><td>Vehicle registrations</td><td>County, year, fuel, make and model</td><td>Summed plug-in EV registrations (2025 snapshot)</td></tr>
+      <tr><td>Public charging stations</td><td>One row per station</td><td>Summed eligible public ports; ZIP/ZCTA mapped to county FIPS</td></tr>
+      <tr><td>Caltrans traffic counts</td><td>One row per highway count point</td><td>Averaged traffic intensity by county</td></tr>
+      <tr><td>Housing</td><td>One row per county</td><td>Kept housing counts, joined on county FIPS</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Each source is summarized by county before joining, so a county's records are not multiplied across sources. Stations whose ZIP could not be matched are flagged rather than dropped silently. The warehouse holds a county dimension table and a fact table keyed on <code>county_fips</code>, plus a table of vehicle growth measures.</p>
+
+  <h2>How counties are scored</h2>
+  <p>For each indicator, we sort the 58 counties and split them into three equal groups: the lower third scores 1, the middle third 2, and the upper third 3. Each county's score is the weighted sum of its indicator scores, on a scale from 1 to 3.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Indicator</th><th class="num">Weight</th></tr></thead>
+    <tbody>
+      <tr><td>EVs per eligible public port</td><td class="num">40%</td></tr>
+      <tr><td>EVs per 1,000 housing units</td><td class="num">40%</td></tr>
+      <tr><td>Traffic intensity (mean annual average daily traffic at count sites)</td><td class="num">10%</td></tr>
+      <tr><td>Multifamily units as a share of total housing units</td><td class="num">10%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Ties are broken by EVs per port, then by county FIPS, so the ranking is fully determined.</p>
+
+  <div class="callout">
+    <b>Worked example: Sutter County.</b> Its indicator scores are 3, 2, 2 and 2. Multiplying by the weights and adding gives 1.20 + 0.80 + 0.20 + 0.20 = <b>2.40 out of 3.00</b>, which ranks 20th of 58.
+  </div>
+
+  <h2>Results</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Rank</th><th>County</th><th class="num">Score (of 3)</th><th class="num">EVs per port</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Contra Costa</td><td class="num">3.00</td><td class="num">69.92</td></tr>
+      <tr><td>2</td><td>Alameda</td><td class="num">3.00</td><td class="num">44.93</td></tr>
+      <tr><td>3</td><td>Orange</td><td class="num">3.00</td><td class="num">44.81</td></tr>
+      <tr><td>10</td><td>Riverside</td><td class="num">2.90</td><td class="num">49.14</td></tr>
+      <tr><td>20</td><td>Sutter</td><td class="num">2.40</td><td class="num">79.57</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Nine counties tied at the top score of 3.00, so EVs per port decided their order. The full distribution: nine counties at 3.00, 21 between 2.00 and 2.90, 19 between 1.10 and 1.90, and nine at 1.00. Twenty-eight counties score below 2.00.</p>
+
+  <h2>Checking the data</h2>
+  <p>Before trusting the ranking, we reconciled the database against the source files. A handoff check caught one missing field (<code>multifamily_units</code>), which we restored. After the fix, all 58 counties matched the source:</p>
+  <ul>
+    <li><b>Missing keys:</b> 0 (every county appears on both sides of the join)</li>
+    <li><b>Duplicate keys:</b> 0</li>
+    <li><b>Value differences:</b> 0 across the vehicle, charging, traffic and housing inputs</li>
+  </ul>
+  <p class="note">Example, Contra Costa (FIPS 06013): 84,394 registered EVs, 1,207 eligible public ports, 435,790 housing units, 105,308 multifamily units and a traffic intensity of 120,315.25. All five inputs matched between the handoff and the fact table. Contra Costa is in the top third on all four indicators, for a score of 3.00.</p>
+
+  <h2>Limitations</h2>
+  <ul>
+    <li>Scores are relative. Each county is compared with the other 57, so a high score means a county ranks high among California counties, not that it meets an absolute threshold.</li>
+    <li>The screening uses a 2025 vehicle snapshot and count-site traffic averages. It does not yet measure peak-hour charger use or drive time to candidate sites.</li>
+    <li>ZIP-to-county matching uses the largest geographic overlap, and unmatched stations are flagged for review.</li>
+  </ul>
+
+  <h2>Next step</h2>
+  <p>Review peak-hour charger use and drive time to candidate sites within the top-ranked counties, before committing to any location.</p>
+
+  <h2>Team and AI disclosure</h2>
+  <p>Team 07 (DataBridge): Milly Cao, Nattacha Pensangon, Yifan Wang and Jiayue Zhang. This was a shared project, and the tasks were mixed across all four members.</p>
+  <p class="note">AI use: OpenAI Codex drafted SQL, slides and notes. The team checked the data, revised the ranking and recommendation, and reconciled the warehouse against the source files.</p>
+
+  <footer>
+    Sources: U.S. Census Bureau county boundaries (2024); Caltrans traffic counts; public EV registration and charging station data. Project built for BADM 554 (Enterprise Database Management).
+  </footer>
+</main>
+</body>
+</html>
