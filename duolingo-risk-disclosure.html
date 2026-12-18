@@ -26,44 +26,42 @@ footer { margin-top:48px; color:var(--muted); font-size:.9rem; border-top:1px so
 <body><main>
 <nav><a href="index.html">&larr; Portfolio</a></nav>
 <h1>Duolingo's AI Risk Disclosure, FY2021 to FY2025</h1>
-<p class="meta">Text analysis &middot; Python &middot; Public SEC filings (Form 10-K) &middot; BDI 513 group project, Group 15 (Pineapple Cake)</p>
+<p class="meta">Text analysis &middot; Public SEC filings (Form 10-K) &middot; BDI 513 group project, Group 15 (Pineapple Cake)</p>
 
-<p>How much space does Duolingo give to AI risks in the risk factors section of its annual report, and has that changed since 2021? We counted words in Item 1A (Risk Factors) of each 10-K, using the group's counting rule: only text that describes an AI risk counts, and each passage is sorted into one of two categories.</p>
+<p>How much space does Duolingo give to AI risks in the risk factors section (Item 1A) of its annual report, and how has that changed since 2021? Our group counted words in Item 1A of five 10-Ks. Only text that describes an AI risk counts, and each passage is sorted into one of two categories.</p>
 
 <div class="stats">
-  <div class="stat"><b>0 words</b><span>in FY2021: no passage met the rule</span></div>
-  <div class="stat"><b>307</b><span>words in FY2022</span></div>
-  <div class="stat"><b>1,490</b><span>words in FY2025</span></div>
-  <div class="stat"><b>1.6x</b><span>FY2025 compared with FY2023</span></div>
+  <div class="stat"><b>0 words</b><span>in FY2021: no qualifying text</span></div>
+  <div class="stat"><b>345 words</b><span>in FY2022, all about regulation</span></div>
+  <div class="stat"><b>1,754 words</b><span>in FY2025</span></div>
+  <div class="stat"><b>1.5x</b><span>FY2025 compared with FY2023</span></div>
 </div>
 
 <h2>Word counts by year</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>Fiscal year</th><th class="num">AI Regulation</th><th class="num">AI Use / Operational</th><th class="num">Total</th><th class="num">Sentences</th></tr></thead>
+<thead><tr><th>Fiscal year</th><th class="num">AI Regulation</th><th class="num">AI Operational</th><th class="num">Total</th></tr></thead>
 <tbody>
-<tr><td>FY2021</td><td class='num'>0</td><td class='num'>0</td><td class='num'><b>0</b></td><td class='num'>0</td></tr>
-<tr><td>FY2022</td><td class='num'>307</td><td class='num'>0</td><td class='num'><b>307</b></td><td class='num'>7</td></tr>
-<tr><td>FY2023</td><td class='num'>514</td><td class='num'>396</td><td class='num'><b>910</b></td><td class='num'>23</td></tr>
-<tr><td>FY2024</td><td class='num'>814</td><td class='num'>402</td><td class='num'><b>1,216</b></td><td class='num'>28</td></tr>
-<tr><td>FY2025</td><td class='num'>930</td><td class='num'>560</td><td class='num'><b>1,490</b></td><td class='num'>34</td></tr>
+<tr><td>FY2021</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td>FY2022</td><td class="num">345</td><td class="num">0</td><td class="num">345</td></tr>
+<tr><td>FY2023</td><td class="num">616</td><td class="num">535</td><td class="num">1,151</td></tr>
+<tr><td>FY2024</td><td class="num">840</td><td class="num">839</td><td class="num">1,679</td></tr>
+<tr><td>FY2025</td><td class="num">942</td><td class="num">812</td><td class="num"><b>1,754</b></td></tr>
 </tbody></table></div>
-<p class="note">Categories: <b>AI Regulation</b> covers AI laws, government rules and legal requirements. <b>AI Use / Operational</b> covers risks from developing or using AI, such as wrong output, bias, privacy, copyright, security and dependence on outside providers.</p>
+<p class="note"><b>AI Regulation</b> covers AI laws, government rules and legal requirements. <b>AI Operational</b> covers risks from developing or using AI, such as inaccurate output, privacy, copyright and reliance on third-party AI providers.</p>
 
 <h2>What changed</h2>
 <ul>
-  <li>The first AI risk text appears in FY2022, and it is about regulation, mainly the EU's proposed AI regulation.</li>
-  <li>From FY2023, the company names operational risks as well: generative AI accuracy, bias, intellectual property and reliance on third-party infrastructure.</li>
-  <li>Regulation text grows every year, from 307 words in FY2022 to 930 in FY2025, as new laws (the EU AI Act, China's generative AI rules and U.S. state laws) are described.</li>
+  <li>The first AI risk text appears in FY2022, and all of it is about regulation.</li>
+  <li>From FY2023, the company also describes operational AI risks. In FY2025 these were 812 words, or 46.3% of the total.</li>
+  <li>More disclosure is not the same as better risk management. The word counts show how much the filings say, not how often problems happened or how well they were handled. That question is taken up in the governance policy project.</li>
 </ul>
 
 <h2>Method and limits</h2>
 <ul>
-  <li>We searched Item 1A for AI terms (AI, artificial intelligence, machine learning, generative AI) and kept only sentences that also describe a risk (for example, words such as "may", "could", "adverse" or "risk").</li>
-  <li>Each kept sentence was sorted by whether it mentions laws, regulation, government or legal requirements.</li>
-  <li>Words are counted by splitting on spaces, so a hyphenated term counts as one word. Headings and page numbers are not counted.</li>
-  <li>The counts measure how much space the company gives to AI risks. They do not measure how serious the risks are, how often problems happened, or whether safeguards worked.</li>
-  <li>The sentence rule is a keyword approximation. A manual read of each passage could move some sentences between categories, and the totals would change a little.</li>
+  <li>We searched Item 1A for AI terms and kept only text that describes an AI risk. Each passage was sorted into one of the two categories.</li>
+  <li>Words are counted by spaces, so a hyphenated term counts as one word. Headings and page numbers are not counted.</li>
+  <li>These are the group's counts. Our verification appendix marks them as reported by the team, and the original coding log was not included in the files we reviewed. The author did not re-count them independently.</li>
 </ul>
 
-<footer>Sources: Duolingo Form 10-K filings for FY2021 to FY2025 (SEC EDGAR). Built with a coding agent (Claude Haiku 5.5).</footer>
+<footer>Sources: Duolingo Form 10-K filings for FY2021 to FY2025 (SEC EDGAR). Group 15 (Pineapple Cake), BDI 513. Built with a coding agent (Claude Haiku 5.5).</footer>
 </main></body></html>
