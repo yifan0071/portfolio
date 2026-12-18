@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWG Pricing: Cost Pass-Through (Synthetic Data)</title>
+<style>
+:root { --ink:#1d2330; --muted:#5b6474; --line:#e3e7ee; --accent:#1f6feb; --soft:#f5f7fb; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); line-height:1.6; }
+main { max-width:860px; margin:0 auto; padding:24px 20px 64px; }
+nav a { color:var(--accent); text-decoration:none; }
+h1 { font-size:2rem; line-height:1.2; margin:16px 0 8px; }
+h2 { font-size:1.3rem; margin:40px 0 12px; border-top:1px solid var(--line); padding-top:24px; }
+.meta { color:var(--muted); font-size:.95rem; }
+.notice { background:#fff8e6; border-left:4px solid #e0a800; padding:12px 16px; border-radius:4px; margin:16px 0; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:16px 0; }
+.stat { background:var(--soft); border-radius:6px; padding:14px; }
+.stat b { display:block; font-size:1.4rem; }
+.stat span { color:var(--muted); font-size:.9rem; }
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:.95rem; margin:12px 0; }
+th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+th { background:var(--soft); font-weight:600; }
+td.num,th.num { text-align:right; white-space:nowrap; }
+.note { color:var(--muted); font-size:.9rem; }
+footer { margin-top:48px; color:var(--muted); font-size:.9rem; border-top:1px solid var(--line); padding-top:16px; }
+@media (max-width:480px) { h1 { font-size:1.6rem; } }
+</style></head>
+<body><main>
+<nav><a href="index.html">&larr; Portfolio</a></nav>
+<h1>AWG Pricing: How Much of a Cost Change Reaches the Shelf Price?</h1>
+<p class="meta">Pricing analysis &middot; Python &middot; Synthetic practice data &middot; BADM course project package</p>
+
+<div class="notice"><b>Synthetic data.</b> This page uses the synthetic practice dataset from the course package, not any company's real data. The numbers describe only that dataset.</div>
+
+<h2>The question</h2>
+<p>When a supplier's list cost goes up or down, how much of that change does the store brand's base shelf price (BSP) pass on, and how quickly?</p>
+
+<h2>Method</h2>
+<ul>
+  <li><b>Pass-through rate (dollar)</b>: change in BSP divided by change in list cost, per case, for the same item and division from one quarter to the next.</li>
+  <li><b>Minimum change</b>: quarters where the list cost moved by less than 1% are removed.</li>
+  <li><b>Timing</b>: we check the same quarter, and also whether the BSP moved in the next quarter.</li>
+  <li><b>Outliers</b>: rates above 5 in absolute value are removed.</li>
+</ul>
+
+<h2>Results</h2>
+<div class="stats">
+  <div class="stat"><b>6,776</b><span>quarter-to-quarter cost increases used</span></div>
+  <div class="stat"><b>70%</b><span>of cost increases: BSP did not change in the same quarter</span></div>
+  <div class="stat"><b>84%</b><span>of cost increases: BSP still unchanged in the next quarter</span></div>
+  <div class="stat"><b>0.0</b><span>median pass-through rate on increases</span></div>
+</div>
+
+<p>Most of the time, the BSP does not move when the list cost does, so the median pass-through rate is zero. Even when the BSP does move, the change is rarely close to a full pass-through of the cost change.</p>
+
+<h2>Pass-through among the rows where the BSP did move</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Measure</th><th class="num">Share of rows</th></tr></thead>
+<tbody>
+<tr><td>Cost increases where BSP changed and the pass-through rate was between 0.9 and 1.1 (about full)</td><td class="num">5.9%</td></tr>
+<tr><td>Cost decreases where BSP changed and the pass-through rate was between 0.9 and 1.1</td><td class="num">3.2%</td></tr>
+</tbody></table></div>
+
+<h2>Brand tiers and markup</h2>
+<p>The synthetic data has two price tiers. The median markup over list cost (BSP divided by list cost, minus 1) is about <b>+22%</b> for Hearthside Select, and about <b>&minus;11%</b> for Penny Pantry, which is priced below list cost. Penny Pantry has only 135 cost-change rows, so its pass-through estimate is not reliable.</p>
+
+<h2>What this shows, and what it does not</h2>
+<ul>
+  <li>In this dataset, the BSP follows the list cost only rarely, in the same quarter or the next. A real pricing team may set prices on a fixed schedule, which this simple test would miss.</li>
+  <li>The negative markup for Penny Pantry is unusual. The course notes say some items are held below list cost on purpose, so a real analysis would need a business reason before treating it as a finding.</li>
+  <li>The method compares each quarter with the one before it. It does not show whether a price change came from the supplier or from a store decision.</li>
+</ul>
+
+<h2>What I would do next</h2>
+<p>Look at longer windows (two or more quarters) and at the pass-through for each category, to see whether some categories follow costs more closely than others.</p>
+
+<footer>Course data and methodology: BADM course AWG pricing package (synthetic practice data). Built with a coding agent (Claude Haiku 5.5).</footer>
+</main></body></html>
