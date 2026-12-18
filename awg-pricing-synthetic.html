@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWG Pricing: Price Gap and Own-Price Elasticity (Synthetic Data)</title>
+<style>
+:root { --ink:#1d2330; --muted:#5b6474; --line:#e3e7ee; --accent:#1f6feb; --soft:#f5f7fb; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); line-height:1.6; }
+main { max-width:860px; margin:0 auto; padding:24px 20px 64px; }
+nav a { color:var(--accent); text-decoration:none; }
+h1 { font-size:2rem; line-height:1.2; margin:16px 0 8px; }
+h2 { font-size:1.3rem; margin:40px 0 12px; border-top:1px solid var(--line); padding-top:24px; }
+.meta { color:var(--muted); font-size:.95rem; }
+.notice { background:#fff8e6; border-left:4px solid #e0a800; padding:12px 16px; border-radius:4px; margin:16px 0; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:16px 0; }
+.stat { background:var(--soft); border-radius:6px; padding:14px; }
+.stat b { display:block; font-size:1.4rem; }
+.stat span { color:var(--muted); font-size:.9rem; }
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:.95rem; margin:12px 0; }
+th,td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); }
+th { background:var(--soft); font-weight:600; }
+td.num,th.num { text-align:right; white-space:nowrap; }
+.note { color:var(--muted); font-size:.9rem; }
+footer { margin-top:48px; color:var(--muted); font-size:.9rem; border-top:1px solid var(--line); padding-top:16px; }
+@media (max-width:480px) { h1 { font-size:1.6rem; } }
+</style></head>
+<body><main>
+<nav><a href="index.html">&larr; Portfolio</a></nav>
+<h1>AWG Pricing: Price Gap and Own-Price Elasticity</h1>
+<p class="meta">Pricing analysis &middot; Python &middot; Synthetic practice data &middot; BADM course project package</p>
+
+<div class="notice"><b>Synthetic data.</b> This page uses the synthetic practice dataset from the course package, not any company's real sales. This is a simplified version of the course method. The numbers here describe only the synthetic set.</div>
+
+<h2>The question</h2>
+<p>Store-brand products are cheaper than their national-brand equivalents. How big is that price gap by category, and how do stores' orders respond when the store brand's shelf price changes?</p>
+
+<h2>Method</h2>
+<ul>
+  <li><b>Price gap</b> per pair (store-brand item vs national-brand item, in the same division): (national SRP &minus; store-brand SRP) / national SRP, using City stores.</li>
+  <li><b>Own-price elasticity</b>: % change in cases shipped divided by % change in the store-brand BSP, for the same item and division from one quarter to the next.</li>
+  <li><b>Minimum price change</b>: changes under 1% are removed, because a tiny price move makes the ratio explode.</li>
+  <li><b>Outliers</b>: elasticities above 20 in absolute value are removed.</li>
+</ul>
+
+<h2>Results</h2>
+<div class="stats">
+  <div class="stat"><b>24.9%</b><span>median price gap across 42,375 City pair-rows</span></div>
+  <div class="stat"><b>20%</b><span>of City pair-rows fall in the 15 to 25% gap range</span></div>
+  <div class="stat"><b>3,457</b><span>quarter-to-quarter price changes used for elasticity</span></div>
+  <div class="stat"><b>52%</b><span>of elasticities are negative (as expected)</span></div>
+</div>
+
+<h3>Price gap in the eight largest categories (by sales)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Category</th><th class="num">City pair-rows</th><th class="num">Median gap</th></tr></thead>
+<tbody>
+<tr><td>Soft Drinks, Mixes, Water</td><td class='num'>1,083</td><td class='num'>19.8%</td></tr>
+<tr><td>Shelf-Stable Vegetables</td><td class='num'>2,314</td><td class='num'>30.7%</td></tr>
+<tr><td>Disposable Paper & Plasticware</td><td class='num'>2,600</td><td class='num'>27.8%</td></tr>
+<tr><td>Soups</td><td class='num'>1,745</td><td class='num'>24.3%</td></tr>
+<tr><td>Sweetener Sugar</td><td class='num'>231</td><td class='num'>16.3%</td></tr>
+<tr><td>Natural Cheese Varieties</td><td class='num'>701</td><td class='num'>44.4%</td></tr>
+<tr><td>Baking Essentials</td><td class='num'>1,618</td><td class='num'>13.6%</td></tr>
+<tr><td>Canned/Glass/Plastic Fruit</td><td class='num'>1,935</td><td class='num'>12.2%</td></tr>
+</tbody></table></div>
+<p class="note">The gap varies by category. Natural cheese and margarine have the widest median gaps, while baking essentials and canned fruit are narrower.</p>
+
+<h3>Own-price elasticity</h3>
+<p>Median elasticity is <b>-0.18</b> overall. For price increases the median is <b>-0.55</b> (2,644 rows), and for price decreases it is <b>+0.82</b> (813 rows).</p>
+
+<h2>What this shows, and what it does not</h2>
+<ul>
+  <li><b>Price increases</b> show the expected negative response: stores order less after a price rise.</li>
+  <li><b>Price decreases</b> show a positive median, which is the opposite of what we expected. With this simple method and this dataset, the signal is weak. Only about half of all elasticities are negative, so the result is not reliable enough to set pricing.</li>
+  <li>The simple method has known limits. It does not handle stocking-up before a price rise, and it does not separate the effect of competitors' prices.</li>
+</ul>
+
+<h2>What I would do next</h2>
+<p>Use a longer time series, control for the national brand's price in the same quarter, and check whether the pattern holds across divisions before drawing conclusions.</p>
+
+<footer>Course data and methodology: BADM course AWG pricing package (synthetic practice data). Analysis and page built with a coding agent (Claude Haiku 5.5).</footer>
+</main></body></html>

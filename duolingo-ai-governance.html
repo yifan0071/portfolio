@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Duolingo AI Governance: Are Product Safeguards Measured?</title>
+<style>
+:root { --ink:#1d2330; --muted:#5b6474; --line:#e3e7ee; --accent:#1f6feb; --soft:#f5f7fb; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); line-height:1.6; }
+main { max-width:860px; margin:0 auto; padding:24px 20px 64px; }
+nav a { color:var(--accent); text-decoration:none; }
+h1 { font-size:2rem; line-height:1.2; margin:16px 0 8px; }
+h2 { font-size:1.3rem; margin:40px 0 12px; border-top:1px solid var(--line); padding-top:24px; }
+.meta { color:var(--muted); font-size:.95rem; }
+.lede { font-size:1.1rem; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin:16px 0; }
+.stat { background:var(--soft); border-radius:6px; padding:14px; }
+.stat b { display:block; font-size:1.5rem; }
+.stat span { color:var(--muted); font-size:.9rem; }
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:.95rem; margin:12px 0; }
+th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { background:var(--soft); font-weight:600; }
+.note { color:var(--muted); font-size:.9rem; }
+footer { margin-top:48px; color:var(--muted); font-size:.9rem; border-top:1px solid var(--line); padding-top:16px; }
+@media (max-width:480px) { h1 { font-size:1.6rem; } }
+</style></head>
+<body><main>
+<nav><a href="index.html">&larr; Portfolio</a></nav>
+<h1>Duolingo AI Governance: Are Product Safeguards Measured?</h1>
+<p class="meta">Business analysis &middot; BDI 513 group project &middot; Group 15 (Pineapple Cake)</p>
+
+<p class="lede">We tested whether Duolingo's three AI products have measured safeguards in its public filings, and whether its board oversees AI. We used the 10-K, the proxy statements, and financial and market evidence, and then proposed four rules a board could enforce.</p>
+
+<div class="stats">
+  <div class="stat"><b>0 of 3</b><span>AI products with a quantified safeguard outcome in the documents we reviewed</span></div>
+  <div class="stat"><b>0 of 6</b><span>proxy statements that assign AI oversight to the board or a committee</span></div>
+  <div class="stat"><b>&minus;0.6 pt</b><span>FY2025 gross margin change, partly linked to AI costs by management</span></div>
+  <div class="stat"><b>+0.4%</b><span>cumulative abnormal return over the April 2025 AI memo window</span></div>
+</div>
+
+<h2>Three AI products, three risks</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Product</th><th>Main risk</th><th>Quantified safeguard outcome</th></tr></thead>
+<tbody>
+<tr><td>Duolingo Max</td><td>Output accuracy; reliance on an outside model provider</td><td>None found</td></tr>
+<tr><td>Video Call with Lily</td><td>Conversation data and live-reply safety</td><td>None found; privacy covered only in general terms</td></tr>
+<tr><td>AI course production</td><td>Content quality and human review at scale</td><td>None found; review rate not given</td></tr>
+</tbody></table></div>
+<p class="note">"None found" means the documents we reviewed did not report a measure such as an error rate, a share of human review, an incident count, or a test pass rate. It does not mean the company has no such measure internally.</p>
+
+<h2>Board oversight</h2>
+<p>We checked the 2025 proxy statements for Duolingo and five U.S.-listed online-learning peers, plus a 2026 follow-up for Duolingo. We coded a proxy as 1 if AI was named as a duty of the board or a named committee, and 0 otherwise. None of the six was coded 1. Each one assigns cyber and privacy oversight to the Audit Committee.</p>
+
+<h2>Financial and market evidence</h2>
+<ul>
+  <li><b>Gross margin</b> fell from 73.3% (FY2023) to 72.8% (FY2024) and 72.2% (FY2025). Management linked part of the FY2024 Q4 decline to generative AI costs and part of the FY2025 decline to AI costs in Video Call. Advertising margins and revenue mix also contributed, so the AI share cannot be separated from the rest.</li>
+  <li><b>Market reaction</b>: over April 28 to 29, 2025 (the "AI-first" memo), Duolingo's cumulative abnormal return against the Nasdaq Composite was about +0.4%. On April 30 (the 148-course launch) it was about +1.2%. The largest move, about +20%, came on May 2, the Q1 2025 earnings day, which is not an AI event. This is a descriptive check, not a formal significance test.</li>
+</ul>
+
+<h2>Recommendations</h2>
+<ol>
+  <li><b>Name AI oversight in the committee charter</b>, and report it in the next proxy statement (owner: General Counsel).</li>
+  <li><b>Test Max and Video Call outputs</b>: track error rate on sampled replies and the number of safety incidents, reported quarterly to the Audit Committee (owner: Head of AI).</li>
+  <li><b>Govern conversation data</b>: track the share of Video Call transcripts deleted on schedule and the number of privacy incidents (owner: Chief Privacy Officer).</li>
+  <li><b>Review AI-built courses before launch</b>: track the share of AI items reviewed by a human before launch and learner-reported errors per 10,000 exercises (owner: Senior Director, Learning Design).</li>
+</ol>
+<p class="note">These are proposals. A gap in public disclosure does not prove that internal governance failed.</p>
+
+<footer>Group 15 (Pineapple Cake), BDI 513. Sources: Duolingo Form 10-K and proxy statements (SEC EDGAR), shareholder letters, and market data. Built with a coding agent (Claude Haiku 5.5).</footer>
+</main></body></html>
